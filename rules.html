@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chatogo Site Rules</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Poppins:wght@600&display=swap" rel="stylesheet">
+<style>
+  /* All in one file because it was simpler.*/
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Playball&display=swap');
+
+:root {
+  --bg: #0f141c;
+  --bg-soft: rgba(19, 26, 36, 0.86);
+  --panel: #1a2230;
+  --card: #1f2938;
+  --accent: #f5b43c;
+  --accent-2: #35b0e8;
+  --text: #e7ebf1;
+  --muted: #bfc6d4;
+  --border: rgba(255, 255, 255, 0.08);
+  --radius: 14px;
+  --shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Montserrat", "Inter", system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  position: relative;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+.top-bar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(12, 16, 24, 0.92);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.35);
+}
+
+.top-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0.75rem 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.top-logo {
+  font-family: "Playball", cursive;
+  font-size: 1.55rem;
+  color: #ffd88a;
+  letter-spacing: 0.4px;
+}
+
+.top-nav a {
+  color: #f8cf73;
+  text-decoration: none;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  padding: 0.4rem 0.8rem;
+  border-radius: 999px;
+  transition: color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+}
+
+.top-nav a:hover {
+  color: #fff;
+  background: rgba(245, 180, 60, 0.16);
+  transform: translateY(-1px);
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(circle at 20% 25%, rgba(245, 180, 60, 0.16), transparent 25%),
+    radial-gradient(circle at 80% 18%, rgba(53, 176, 232, 0.18), transparent 26%),
+    radial-gradient(circle at 60% 75%, rgba(245, 180, 60, 0.12), transparent 28%),
+    radial-gradient(circle at 35% 90%, rgba(255, 255, 255, 0.04), transparent 18%),
+    linear-gradient(135deg, #0f141c 0%, #101722 45%, #0f141c 100%);
+  z-index: -1;
+  animation: ambient 22s ease-in-out infinite alternate;
+}
+
+@keyframes ambient {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(8px, -12px, 0) scale(1.02); }
+  100% { transform: translate3d(-10px, 14px, 0) scale(1.01); }
+}
+
+/* === === Header === === */
+header {
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+  padding: 4.5rem 1.5rem 4rem;
+  background: linear-gradient(180deg, rgba(12, 16, 24, 0.82), rgba(12, 16, 24, 0.92));
+  border-bottom: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  isolation: isolate;
+}
+
+header::before {
+  content: "";
+  position: absolute;
+  inset: -20%;
+  background:
+    radial-gradient(circle at 25% 20%, rgba(245, 180, 60, 0.35), transparent 40%),
+    radial-gradient(circle at 80% 30%, rgba(53, 176, 232, 0.35), transparent 38%),
+    radial-gradient(circle at 50% 75%, rgba(255, 255, 255, 0.08), transparent 40%);
+  opacity: 0.55;
+  filter: blur(4px);
+  animation: heroFlow 30s linear infinite;
+  z-index: -2;
+}
+
+header::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(12, 16, 24, 0.2) 0%, rgba(12, 16, 24, 0.8) 55%, #0f141c 100%);
+  z-index: -1;
+}
+
+@keyframes heroFlow {
+  from { transform: translate3d(-30px, -10px, 0) rotate(0deg); }
+  to { transform: translate3d(30px, 20px, 0) rotate(1turn); }
+}
+
+header h1 {
+  font-family: "Playball", "Poppins", cursive;
+  font-size: 3rem;
+  font-weight: 700;
+  margin: 0;
+  letter-spacing: 0.5px;
+  color: #fff;
+  text-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+  position: relative;
+}
+
+header h1::before {
+  content: "";
+  display: block;
+  width: 190px;
+  height: 70px;
+  margin: 0 auto 0.6rem;
+  background: url('images/logo-s.webp') center/contain no-repeat;
+  filter: drop-shadow(0 12px 30px rgba(0, 0, 0, 0.45));
+}
+
+header p {
+  margin: 1rem auto 0;
+  max-width: 720px;
+  color: var(--muted);
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+
+/* === === Layout === === */
+.container {
+  max-width: 1100px;
+  margin: -2.5rem auto 2.5rem;
+  padding: 2.5rem 1.5rem 2rem;
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(10px);
+}
+
+/* === === Search Box === === */
+.search-box {
+  text-align: center;
+  margin-bottom: 1.8rem;
+}
+
+.search-box input {
+  width: 90%;
+  max-width: 540px;
+  padding: 0.85rem 1.1rem;
+  font-size: 1rem;
+  border-radius: 10px;
+  border: 1px solid #1f2a38;
+  outline: none;
+  background: #141a24;
+  color: var(--text);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.04), 0 20px 40px rgba(0, 0, 0, 0.2);
+  transition: 0.25s ease;
+}
+
+.search-box input::placeholder { color: #6e737a; }
+.search-box input:focus {
+  box-shadow: 0 0 0 2px rgba(245, 180, 60, 0.35), 0 20px 40px rgba(0, 0, 0, 0.28);
+  border-color: rgba(245, 180, 60, 0.45);
+}
+
+/* === === Rule Boxes === === */
+.rule-category {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  margin-bottom: 1.25rem;
+  overflow: hidden;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.32);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.rule-category:hover {
+  transform: translateY(-2px);
+  border-color: rgba(245, 180, 60, 0.45);
+  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.38);
+}
+
+.rule-header {
+  padding: 1.05rem 1.3rem;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 1rem;
+  letter-spacing: 0.4px;
+  color: #f8cf73;
+  background: linear-gradient(90deg, rgba(245, 180, 60, 0.14), rgba(53, 176, 232, 0.05));
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.rule-header::after {
+  content: "▸";
+  font-size: 0.9rem;
+  color: var(--muted);
+  transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.rule-header:hover { color: #ffd88a; }
+.rule-header.active { color: #ffd88a; }
+.rule-header.active::after { transform: rotate(90deg); color: var(--accent); }
+
+.rule-body {
+  display: none;
+  padding: 1.15rem 1.4rem 1.35rem;
+  color: var(--text);
+  line-height: 1.7;
+  font-size: 1rem;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0));
+}
+
+.rule-body ul {
+  margin: 0;
+  padding-left: 0;
+  list-style: none;
+}
+
+.rule-body li {
+  margin: 0.65rem 0;
+  position: relative;
+  padding-left: 1.8rem;
+}
+
+.rule-body li::before {
+  content: "";
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  border: 3px solid #fff;
+  background: var(--card);
+  position: absolute;
+  left: 0;
+  top: 0.58rem;
+  box-shadow: 0 0 0 5px rgba(245, 180, 60, 0.18);
+}
+
+.rule-body b { color: #f8c65a; }
+.show { display: block; }
+.highlight {
+  background: rgba(53, 176, 232, 0.12);
+  border-radius: 10px;
+  padding: 0.65rem 1rem 0.65rem 1.8rem;
+}
+
+/* === === Contact Box === === */
+.contact-box {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.6rem;
+  margin-top: 3rem;
+  text-align: center;
+  box-shadow: 0 16px 30px rgba(0, 0, 0, 0.3);
+}
+
+.contact-box h3 {
+  margin-top: 0;
+  color: #ffd88a;
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+  letter-spacing: 0.3px;
+}
+
+.contact-box p {
+  margin: 0.4rem 0;
+  color: var(--muted);
+  font-size: 0.98rem;
+}
+
+.contact-box a {
+  color: var(--accent-2);
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.contact-box a:hover { text-decoration: underline; }
+
+/* === === Footer === === */
+footer {
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.92rem;
+  padding: 2.4rem 0;
+  border-top: 1px solid var(--border);
+  margin-top: 2.5rem;
+  background: rgba(15, 20, 28, 0.75);
+}
+
+.footer-links {
+  margin-bottom: 0.4rem;
+  display: flex;
+  gap: 0.65rem;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.footer-links a {
+  color: #f8c65a;
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.footer-links a:hover { color: #ffd88a; text-decoration: underline; }
+
+/* === === Ranks === === */
+.ranks {
+  margin-top: 2.6rem;
+}
+
+.ranks-heading {
+  text-align: center;
+  margin-bottom: 1.4rem;
+}
+
+.ranks-heading .eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-weight: 700;
+  color: #f8c65a;
+  font-size: 0.85rem;
+}
+
+.ranks-heading h2 {
+  margin: 0.3rem 0 0.4rem;
+  font-size: 1.9rem;
+  letter-spacing: 0.4px;
+}
+
+.ranks-heading p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 1rem;
+}
+
+.ranks-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1rem;
+}
+
+.rank-card {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0));
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1rem 1.1rem 1.2rem;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.32);
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.rank-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.rank-meta img {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  object-fit: contain;
+  background: #101722;
+  border: 1px solid var(--border);
+  padding: 8px;
+}
+
+.rank-title {
+  font-weight: 800;
+  font-size: 1.05rem;
+  color: #ffd88a;
+}
+
+.rank-level {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.rank-text {
+  margin: 0;
+  color: var(--text);
+  line-height: 1.55;
+}
+
+.btn {
+  display: inline-block;
+  padding: 0.75rem 1.1rem;
+  border-radius: 10px;
+  border: 1px solid rgba(245, 180, 60, 0.4);
+  background: linear-gradient(135deg, rgba(245, 180, 60, 0.15), rgba(53, 176, 232, 0.12));
+  color: #f8cf73;
+  text-decoration: none;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35);
+  border-color: rgba(245, 180, 60, 0.65);
+}
+
+.faq {
+  margin-top: 2.6rem;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.7rem 1.4rem 1.4rem;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.32);
+}
+
+.faq h2 {
+  margin: 0 0 1rem;
+  font-size: 1.6rem;
+  letter-spacing: 0.3px;
+  color: #f8c65a;
+  text-align: center;
+}
+
+.faq-item + .faq-item {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+
+.faq-question {
+  font-weight: 800;
+  margin: 0 0 0.35rem;
+}
+
+.faq-answer {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+/* === === Responsive === === */
+@media (max-width: 900px) {
+  header { padding: 3.6rem 1.1rem 3.3rem; }
+  header h1 { font-size: 2.5rem; }
+  .container {
+    margin: -2rem auto 2rem;
+    padding: 2rem 1.1rem 1.6rem;
+  }
+  .top-inner { padding: 0.65rem 1rem; }
+}
+
+@media (max-width: 640px) {
+  .top-inner { flex-direction: column; gap: 0.4rem; }
+  .top-nav a { display: inline-block; }
+  header h1 { font-size: 2.2rem; }
+  .search-box input { width: 100%; }
+  .ranks-heading h2 { font-size: 1.6rem; }
+}
+</style>
+</head>
+<body>
+
+<div class="top-bar">
+  <div class="top-inner">
+    <div class="top-logo">Chatogo</div>
+    <nav class="top-nav">
+      <a href="https://www.chatogo.com/">Home</a>
+    </nav>
+  </div>
+</div>
+
+<header>
+  <h1>Chatogo Site Rules</h1>
+  <p>Keep our community safe, respectful, and enjoyable for everyone.</p>
+</header>
+
+<div class="container">
+  <div class="search-box">
+    <input type="text" id="search" placeholder="Search rules...">
+  </div>
+
+  <!-- Rules -->
+  <div class="rule-category">
+    <div class="rule-header">1. General Site Rules</div>
+    <div class="rule-body">
+      <ul>
+        <li><b>Age Requirement:</b> Users must be 13 or older. Report any underage users immediately.</li>
+        <li><b>Clean Content:</b> No NSFW, explicit, or adult material. No nudity or sexual discussions.</li>
+        <li><b>No Porn or Nudity:</b> Porn links or any nudity (including links to nudity) will result in a ban.</li>
+        <li><b>Fetish/Kink Content:</b> “Top/Bottom” or fetish/kink talk is not allowed anywhere.</li>
+        <li><b>Respectful Conduct:</b> Harassment, discrimination, or threats are not tolerated.</li>
+        <li><b>Privacy & Safety:</b> Don’t share or request personal information. Report suspicious behavior.</li>
+        <li><b>Advertising & Marketing:</b> No promotions, sales, or money requests.</li>
+        <li><b>Links:</b> Only YouTube share links are allowed. No suspicious or shortened URLs.</li>
+        <li><b>Language:</b> English only, except in the Multilingual Room or PMs.</li>
+        <li><b>Discrimination:</b> No racism, sexism, homophobia, or hate speech of any kind.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="rule-category">
+    <div class="rule-header">2. Chat Behavior Rules</div>
+    <div class="rule-body">
+      <ul>
+        <li><b>Flooding:</b> Sending 5+ messages in a row counts as flooding.</li>
+        <li><b>Spamming:</b> Repeated or similar messages and excessive emoji use are not allowed.</li>
+        <li><b>Caps Lock:</b> Use for emphasis only; avoid full-paragraph shouting.</li>
+        <li><b>Censors:</b> Don’t bypass word filters with symbols or alternate spellings.</li>
+        <li><b>Drama & Arguments:</b> No public drama. Handle disagreements privately.</li>
+        <li><b>Sensitive Topics:</b> Discuss politics/religion respectfully. No sexual, violent, or self-harm content.</li>
+        <li><b>Respect Toward Staff:</b> Follow moderator directions and handle disputes politely.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="rule-category">
+    <div class="rule-header">3. Roleplay Rules</div>
+    <div class="rule-body">
+      <ul>
+        <li><b>General Rooms:</b> Roleplay limited to short single-line posts.</li>
+        <li><b>Roleplay Rooms:</b> Detailed roleplay (5–6 paragraphs) allowed.</li>
+        <li><b>Foreign Language Roleplay:</b> Include translations.</li>
+        <li><b>Erotic Roleplay (ERP):</b> Strictly forbidden. 1st offense = mute; 2nd offense = ban.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="rule-category">
+    <div class="rule-header">4. Media Rules</div>
+    <div class="rule-body">
+      <ul>
+        <li>Allowed media: photos, GIFs, stickers, YouTube links, and voice messages.</li>
+        <li>No NSFW, violent, or gory media. Shirtless or suggestive images are banned.</li>
+        <li>No media flooding (4+ posts in a row) or spam.</li>
+        <li>Limit sticker clusters to 3 per message.</li>
+        <li>Song lyrics allowed in the Media Room only.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="rule-category">
+    <div class="rule-header">5. Username & Profile Rules</div>
+    <div class="rule-body">
+      <ul>
+        <li>Usernames and bios must be clean and appropriate.</li>
+        <li>No sexual, racist, or offensive phrases or imagery.</li>
+        <li>Profile pictures must stay appropriate (especially for minors); shirtless media is not allowed.</li>
+        <li>No links, social media, or personal information in profiles.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="rule-category">
+    <div class="rule-header">6. Socials, Links, and Promotions</div>
+    <div class="rule-body">
+      <ul>
+        <li>Social media usernames allowed in PMs or bios only (no links).</li>
+        <li>Only YouTube links are permitted in chat.</li>
+        <li>No advertising, promoting channels, or selling items.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="rule-category">
+    <div class="rule-header">8. Miscellaneous Rules</div>
+    <div class="rule-body">
+      <ul>
+        <li>No flirting between minors and adults. Violators will be banned.</li>
+        <li>Account sharing is prohibited.</li>
+        <li>Don’t post PM screenshots showing other users’ info.</li>
+        <li>No false accusations — report issues privately.</li>
+        <li>No games in main chat.</li>
+        <li>No jokes about suicide, grooming, or assault.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="rule-category">
+    <div class="rule-header">9. Dating Rules</div>
+    <div class="rule-body">
+      <ul>
+        <li>Age gaps allowed only within safe limits (e.g., 16–17 with up to 2 years difference).</li>
+        <li>17-year-olds may not date 13–14-year-olds.</li>
+        <li>First offense: 1-day mute. Second: ban.</li>
+      </ul>
+    </div>
+  </div>
+
+  <section class="ranks" id="ranks">
+    <div class="ranks-heading">
+      <div class="eyebrow">Ranks</div>
+      <h2>How roles work</h2>
+      <p>From newcomers to leadership — here is what each rank can do.</p>
+    </div>
+    <div class="ranks-grid">
+      <article class="rank-card">
+        <div class="rank-meta">
+          <img src="images/guest.png" alt="Guest rank icon">
+          <div>
+            <div class="rank-title">Guest</div>
+            <div class="rank-level">Starter</div>
+          </div>
+        </div>
+        <p class="rank-text">Basic user who may send private messages but cannot add friends, use friend walls, change their profile, or save conversations.</p>
+      </article>
+      <article class="rank-card">
+        <div class="rank-meta">
+          <img src="images/member.png" alt="Member rank icon">
+          <div>
+            <div class="rank-title">Member</div>
+            <div class="rank-level">Member</div>
+          </div>
+        </div>
+        <p class="rank-text">Just joined the site; can customize their profile, add friends, and start earning gold and XP.</p>
+      </article>
+      <article class="rank-card">
+        <div class="rank-meta">
+          <img src="images/vip.png" alt="VIP rank icon">
+          <div>
+            <div class="rank-title">VIP</div>
+            <div class="rank-level">Member</div>
+          </div>
+        </div>
+        <p class="rank-text">A good member for a month; can spend gold to send gifts, change their name at will, and apply for staff.</p>
+      </article>
+      <article class="rank-card">
+        <div class="rank-meta">
+          <img src="images/room-mod.png" alt="Room Mod rank icon">
+          <div>
+            <div class="rank-title">Room Mod</div>
+            <div class="rank-level">Room Staff</div>
+          </div>
+        </div>
+        <p class="rank-text">Moderator for a room; can mute and warn users in that room. Please respect their decisions.</p>
+      </article>
+      <article class="rank-card">
+        <div class="rank-meta">
+          <img src="images/room-admin.png" alt="Room Admin rank icon">
+          <div>
+            <div class="rank-title">Room Admin</div>
+            <div class="rank-level">Room Staff</div>
+          </div>
+        </div>
+        <p class="rank-text">Like a room mod but can also kick users for ongoing misbehavior, within their room.</p>
+      </article>
+      <article class="rank-card">
+        <div class="rank-meta">
+          <img src="images/room-owner.png" alt="Room Owner rank icon">
+          <div>
+            <div class="rank-title">Room Owner</div>
+            <div class="rank-level">Room Lead</div>
+          </div>
+        </div>
+        <p class="rank-text">Manages room staff and can do everything a room admin and room mod can.</p>
+      </article>
+      <article class="rank-card">
+        <div class="rank-meta">
+          <img src="images/site-mod.png" alt="Site Mod rank icon">
+          <div>
+            <div class="rank-title">Site Mod</div>
+            <div class="rank-level">Site Staff</div>
+          </div>
+        </div>
+        <p class="rank-text">Site moderator; can kick from the site, warn, and update user profiles when rules are broken.</p>
+      </article>
+      <article class="rank-card">
+        <div class="rank-meta">
+          <img src="images/site-admin.png" alt="Site Admin rank icon">
+          <div>
+            <div class="rank-title">Site Admin</div>
+            <div class="rank-level">Site Staff</div>
+          </div>
+        </div>
+        <p class="rank-text">Can ban users, review applications if they wish, and manage staffing across the site.</p>
+      </article>
+      <article class="rank-card">
+        <div class="rank-meta">
+          <img src="images/super-admin.png" alt="Super Admin rank icon">
+          <div>
+            <div class="rank-title">Super Admin</div>
+            <div class="rank-level">Site Staff</div>
+          </div>
+        </div>
+        <p class="rank-text">Can reset passwords or emails and process unbans. Please email the ban address for unban requests.</p>
+      </article>
+      <article class="rank-card">
+        <div class="rank-meta">
+          <img src="images/head-of-staff-role-model.png" alt="Head of Staff rank icon">
+          <div>
+            <div class="rank-title">Head of Staff / Role Model</div>
+            <div class="rank-level">Leadership</div>
+          </div>
+        </div>
+        <p class="rank-text">Leads site staff and room staff; final authority on staffing and conduct standards.</p>
+      </article>
+      <article class="rank-card">
+        <div class="rank-meta">
+          <img src="images/co-owner.png" alt="Co-Owner rank icon">
+          <div>
+            <div class="rank-title">Co-Owner</div>
+            <div class="rank-level">Leadership</div>
+          </div>
+        </div>
+        <p class="rank-text">Co-owner of the site, overseeing operations and supporting the owner.</p>
+      </article>
+      <article class="rank-card">
+        <div class="rank-meta">
+          <img src="images/owner.png" alt="Owner rank icon">
+          <div>
+            <div class="rank-title">Owner</div>
+            <div class="rank-level">Top</div>
+          </div>
+        </div>
+        <p class="rank-text">Owner of the site; ultimate authority for direction, safety, and community standards. Doesn't deal with staffing.</p>
+      </article>
+    </div>
+  </section>
+
+  <div style="text-align:center; margin-top: 2rem;">
+    <a class="btn" href="https://docs.google.com/document/d/PLACEHOLDER/edit" target="_blank" rel="noopener">View Censor List (Google Doc)</a>
+  </div>
+
+  <section class="faq" id="faq">
+    <h2>FAQ</h2>
+    <div class="faq-item">
+      <p class="faq-question">How do I get VIP?</p>
+      <p class="faq-answer">Stay rule-abiding for 30 days (no site mutes) and then ask a Site Admin for VIP.</p>
+    </div>
+    <div class="faq-item">
+      <p class="faq-question">How do I apply for staff?</p>
+      <p class="faq-answer">Check Site Admin about-mes to see who’s accepting applications. If they are, PM them and ask.</p>
+    </div>
+    <div class="faq-item">
+      <p class="faq-question">Someone is harassing me, who do I ask for help?</p>
+      <p class="faq-answer">Contact a member of Site Staff and be ready to share PMs or details so they can act quickly.</p>
+    </div>
+    <div class="faq-item">
+      <p class="faq-question">I was falsely banned!</p>
+      <p class="faq-answer">Email the ban address with your username so staff can review and follow up.</p>
+    </div>
+    <div class="faq-item">
+      <p class="faq-question">I forgot my password or need an email change.</p>
+      <p class="faq-answer">Reach out to a Super Admin for password or email resets.</p>
+    </div>
+    <div class="faq-item">
+      <p class="faq-question">What if I see inappropriate media?</p>
+      <p class="faq-answer">Report it to room staff or Site Staff immediately; porn or nudity links trigger a ban.</p>
+    </div>
+  </section>
+
+  <!-- Contact Box -->
+  <div class="contact-box">
+    <h3>Need Help?</h3>
+    <p>📩 <b>Contact Us:</b> <a href="mailto:contact@chatogo.com">contact@chatogo.com</a></p>
+    <p>🚫 <b>Ban Appeal:</b> <a href="mailto:ban@chatogo.com">ban@chatogo.com</a></p>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-links">
+    <a href="https://www.chatogo.com/privacy-policy.html">Privacy Policy</a>
+    <span>•</span>
+    <a href="https://www.chatogo.com/cookies.html">Cookie Policy</a>
+  </div>
+  <div>© 2025 Chatogo • Respect. Safety. Community.</div>
+</footer>
+
+<script>
+// Expand/Collapse
+document.querySelectorAll('.rule-header').forEach(header => {
+  header.addEventListener('click', () => {
+    header.classList.toggle('active');
+    header.nextElementSibling.classList.toggle('show');
+  });
+});
+
+// Search
+const searchInput = document.getElementById('search');
+searchInput.addEventListener('input', () => {
+  const term = searchInput.value.toLowerCase();
+  document.querySelectorAll('.rule-category').forEach(cat => {
+    const body = cat.querySelector('.rule-body');
+    const text = body.innerText.toLowerCase();
+    const match = text.includes(term);
+    cat.style.display = match || term === "" ? 'block' : 'none';
+    body.querySelectorAll('li').forEach(li => {
+      li.classList.toggle('highlight', term && li.innerText.toLowerCase().includes(term));
+    });
+  });
+});
+</script>
+
+</body>
+</html>
+
+
+
+<!--
+Designed & made by 0 Light
+
+Thanks for all the memories, best wishes to all!
+
+P.S: If you read this, please make sure my account is banned.
+-->
